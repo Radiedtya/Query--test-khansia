@@ -1,0 +1,25 @@
+<h2>Gaji Extreme</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="dept_id">
+    <button>Check</button>
+</form>
+
+<table border="1">
+<tr>
+    <th>Nama</th>
+    <th>Jabatan</th>
+    <th>Gaji</th>
+    <th>Departemen</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{ d.name }}</td>
+    <td>{{ d.job.title }}</td>
+    <td>{{ d.salary }}</td>
+    <td>{{ d.department.name }}</td>
+</tr>
+{% endfor %}
+</table>

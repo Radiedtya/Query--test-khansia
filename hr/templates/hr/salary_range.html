@@ -1,0 +1,22 @@
+<h2>Range Gaji</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="dept_id" placeholder="Department ID">
+    <button>Check</button>
+</form>
+
+{% if result %}
+<table border="1">
+<tr>
+    <th>Nama Departemen</th>
+    <th>Gaji Terendah</th>
+    <th>Gaji Tertinggi</th>
+</tr>
+<tr>
+    <td>{{ result.dept }}</td>
+    <td>{{ result.min }}</td>
+    <td>{{ result.max }}</td>
+</tr>
+</table>
+{% endif %}

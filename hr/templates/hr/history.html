@@ -1,0 +1,27 @@
+<h2>Riwayat Pekerjaan</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <input type="number" name="emp_id" placeholder="Employee ID" />
+  <button type="submit">Cari</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Jabatan</th>
+    <th>Tgl Mulai</th>
+    <th>Tgl Akhir</th>
+  </tr>
+
+  {% for d in data %}
+  <tr>
+    <td>{{ d.employee.id }}</td>
+    <td>{{ d.employee.name }}</td>
+    <td>{{ d.job.title }}</td>
+    <td>{{ d.start_date }}</td>
+    <td>{{ d.end_date }}</td>
+  </tr>
+  {% endfor %}
+</table>
